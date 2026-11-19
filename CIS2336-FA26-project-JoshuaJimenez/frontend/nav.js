@@ -4,10 +4,10 @@ const SITE_NAME = "Cougar Commons";
 
 const PAGES = [
   { href: "index.html",          label: "Home" },
-  { href: "faq.html",            label: "FAQ" },
-  { href: "booking.html",        label: "Book a room" },
+  { href: "FAQ.html",            label: "FAQ" },
+  { href: "roombooking.html",        label: "Book a room" },
   { href: "transportation.html", label: "Getting here" },
-  { href: "references.html",     label: "References" },
+  { href: "reference.html",     label: "References" },
 ];
 
 function buildNav() {
