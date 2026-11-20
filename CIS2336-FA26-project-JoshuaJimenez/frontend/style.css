@@ -62,7 +62,7 @@ a { color: var(--red); }
 .hours-row { background: var(--paper); border-left: 6px solid var(--muted); padding: 0.55rem 0.9rem; margin-bottom: 0.75rem; }
 .hours-row[data-open="true"]  { border-left-color: var(--green); }
 .hours-row[data-open="false"] { border-left-color: var(--red); }
-.hours-row strong { display: block; }
+.hours-row h4 { margin: 0; font-size: 1rem; }
 
 /* ---------- Content sections ---------- */
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--rule); }
