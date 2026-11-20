@@ -41,7 +41,7 @@ function renderHours() {
   const now = new Date();
   list.innerHTML = PLACES.map((place) => {
     const s = getStatus(place, now);
-    return `<li class="hours-row" data-open="${s.open}"><strong>${place.name}</strong>${s.text}</li>`;
+    return `<li class="hours-row" data-open="${s.open}"><h4>${place.name}</h4>${s.text}</li>`;
   }).join("");
 }
 
