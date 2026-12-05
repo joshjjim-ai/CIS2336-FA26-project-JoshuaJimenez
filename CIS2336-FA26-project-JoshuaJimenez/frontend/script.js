@@ -149,40 +149,12 @@ function initBooking() {
       form.elements[firstBad.name].focus();
       return;
     }
-
-    const booking = {
-      name: form.elements.name.value.trim(),
-      email: form.elements.email.value.trim(),
-      room: form.elements.room.value,
-      guests: Number(form.elements.guests.value),
-      date: form.elements.date.value,
-      start: Number(form.elements.start.value),
-      duration: Number(form.elements.duration.value),
-    };
-
-    // TODO (server phase): send the booking to the Express API, e.g.
-    // fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(booking) })
-
-    const dateText = new Date(booking.date + "T00:00").toLocaleDateString("en-US", {
-      weekday: "long", month: "long", day: "numeric",
-    });
-    const heading = document.createElement("h2");
-    heading.textContent = "Request received";
-    const summary = document.createElement("p");
-    summary.textContent =
-      `${booking.name}, we have ${booking.room} down for ${booking.guests} ` +
-      `${booking.guests === 1 ? "person" : "people"} on ${dateText}, ` +
-      `${formatHour(booking.start)} to ${formatHour(booking.start + booking.duration)}.`;
-    confirmBox.replaceChildren(heading, summary);
-    confirmBox.hidden = false;
-    confirmBox.focus();
-
-    form.reset();
-    fieldNames.forEach((name) => form.elements[name].setAttribute("aria-invalid", "false"));
-  });
+    form.submit(); // all fields valid: send the POST to /book
+ });
 }
 
 initBooking();
+    
 
 // ---------- 3. Hours board (index.html only) ----------
 // Shows whether the library and café are open right now.
