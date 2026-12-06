@@ -48,13 +48,12 @@ function buildNav() {
 buildNav();
 
 // ---------- 2. Booking form (roombooking.html only) ----------
-// Client-side validation only.
-// The server (Node/Express) comes later; see the TODO in the submit handler.
+// Validates in the browser, then submits to the Express server (POST /book).
 function initBooking() {
   const form = document.getElementById("booking-form");
   if (!form) return; // not the booking page
 
-  const confirmBox = document.getElementById("confirmation");
+  
   const CLOSING_HOUR = 22; // 10 PM, matches the library's latest closing time
 
   const fieldNames = ["name", "email", "room", "date", "start", "duration", "guests"];
